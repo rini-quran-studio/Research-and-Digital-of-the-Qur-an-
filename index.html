@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDA Studio — Research and Digital of Qur'an</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Sora"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { transition: background-color 0.25s ease, color 0.25s ease; scroll-behavior: smooth; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col pb-24">
+
+  <!-- HEADER ATAS -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      
+      <!-- LOGO & IDENTITAS -->
+      <div class="flex items-center space-x-3">
+        <!-- Kotak Logo (Ganti src="logo-rda.png" sesuai nama file gambar logomu di TrebEdit) -->
+        <div class="w-11 h-11 rounded-full border-2 border-amber-500 overflow-hidden shadow-sm shrink-0 bg-emerald-900 flex items-center justify-center">
+          <img src="logo.jpg" alt="Logo RDA" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <!-- Fallback ikon jika gambar belum ada -->
+          <svg class="w-6 h-6 text-amber-400 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center space-x-1.5">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-emerald-950 dark:text-emerald-300 leading-none">
+              RDA Studio
+            </h1>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+              Beta
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium mt-1">
+            Research and Digital of Qur'an
+          </p>
+        </div>
+      </div>
+
+      <!-- TOMBOL GARIS TIGA (MENU) -->
+      <button onclick="toggleDrawer()" aria-label="Buka Menu" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+        <svg class="w-6 h-6 text-emerald-900 dark:text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- SIDE DRAWER MENU -->
+  <div id="drawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
+  <aside id="sideDrawer" class="fixed top-0 right-0 h-full w-72 bg-white dark:bg-slate-900 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-slate-200 dark:border-slate-800">
+    <div>
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <span class="font-bold text-sm text-emerald-900 dark:text-emerald-300">Menu Utama</span>
+        <button onclick="toggleDrawer()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">✕</button>
+      </div>
+
+      <nav class="p-3 space-y-1.5 text-sm">
+        <button onclick="toggleDarkMode()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">
+          <span class="flex items-center space-x-2.5">
+            <span id="themeIcon">🌙</span>
+            <span id="themeText">Mode Gelap</span>
+          </span>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">Ganti</span>
+        </button>
+        <button onclick="openModal('modalAbout')" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">
+          <span>🏛️</span>
+          <span>About Us</span>
+        </button>
+        <button onclick="openModal('modalContact')" class="w-full flex items-center space-x-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 font-medium transition">
+          <span>✉️</span>
+          <span>Hubungi Kami</span>
+        </button>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500">
+      <p class="font-semibold text-slate-700 dark:text-slate-300">RDA Studio v1.1</p>
+    </div>
+  </aside>
+
+  <!-- KONTEN UTAMA (BERANDA) -->
+  <main class="max-w-3xl w-full mx-auto px-4 pt-6 space-y-6 flex-1">
+
+    <!-- HERO BANNER -->
+    <section class="rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white p-6 shadow-md animate-fade-in">
+      <p class="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">
+        Eksplorasi Ulumul Qur'an & Tafsir
+      </p>
+      <h2 class="text-xl sm:text-2xl font-bold leading-snug">
+        Memahami Konteks, Sejarah, dan Metodologi Penafsiran Al-Qur'an
+      </h2>
+      <p class="text-xs sm:text-sm text-emerald-100/90 mt-2 leading-relaxed">
+        Platform pembelajaran interaktif untuk mengenal kaidah Ulumul Qur'an, komparasi corak tafsir, tadabbur harian, dan ruang publikasi tulisan mahasiswa.
+      </p>
+      <div class="mt-4">
+        <button onclick="openModal('modalAbout')" class="bg-white/10 hover:bg-white/20 text-white font-medium text-xs sm:text-sm px-4 py-2.5 rounded-xl transition duration-300 hover:scale-[1.02] active:scale-95">
+          Tentang Platform
+        </button>
+      </div>
+    </section>
+
+    <!-- 5 KARTU FITUR UTAMA -->
+    <section class="space-y-3">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        5 Fitur Utama RDA Studio
+      </h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- 1. Ensiklopedia -->
+        <div onclick="switchTab('ensiklopedia')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 rounded-2xl p-4 shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">📚</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">1. Ensiklopedia</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kamus istilah Ulumul Qur'an & analogi awam.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Bedah Ayat -->
+        <div onclick="switchTab('bedah')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-4 shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">🔍</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">2. Bedah Ayat</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Asbabun Nuzul & komparasi corak tafsir.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Uji Pemahaman -->
+        <div onclick="switchTab('kuis')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 rounded-2xl p-4 shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">🎯</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">3. Uji Pemahaman</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kuis studi kasus kaidah & metode tafsir.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Self Reminder -->
+        <div onclick="switchTab('reminder')" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-4 shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">🔔</div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white">4. Self Reminder Harian</h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Renungan ayat harian & notifikasi pengingat.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Ruang Kontribusi -->
+        <div onclick="switchTab('kontribusi')" class="cursor-pointer sm:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 rounded-2xl p-4 shadow-sm transition-all duration-300 transform hover:-translate-y-1 hover:shadow-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 flex items-center justify-center text-lg shrink-0 transition-transform duration-300 hover:scale-110">✍️</div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">5. Ruang Kontribusi & Publikasi Tulisan</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Kirim dan publikasikan esai atau catatan tadabbur teman-teman mahasiswa di sini.</p>
+              </div>
+            </div>
+            <span class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hidden sm:inline">Buka →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WADAH KONTEN DINAMIS -->
+    <section id="workspaceArea" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm transition-all duration-300">
+      <div id="tabContent">
+        <div class="text-center py-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-amber-600">Siap Eksplorasi</p>
+          <h4 class="text-base font-bold mt-1">Pilih salah satu dari 5 fitur di atas</h4>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+            Sentuh salah satu modul untuk melihat interaksi halusnya.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 inset-x-0 z-20 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 text-center py-2">
+      <button onclick="switchTab('ensiklopedia')" class="flex flex-col items-center py-1 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition transform active:scale-90">
+        <span class="text-sm">📚</span>
+        <span class="text-[10px] font-semibold mt-0.5">Kamus</span>
+      </button>
+      <button onclick="switchTab('bedah')" class="flex flex-col items-center py-1 text-slate-600 dark:text-slate-400 hover:text-amber-600 transition transform active:scale-90">
+        <span class="text-sm">🔍</span>
+        <span class="text-[10px] font-semibold mt-0.5">Bedah</span>
+      </button>
+      <button onclick="switchTab('kuis')" class="flex flex-col items-center py-1 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition transform active:scale-90">
+        <span class="text-sm">🎯</span>
+        <span class="text-[10px] font-semibold mt-0.5">Kuis</span>
+      </button>
+      <button onclick="switchTab('reminder')" class="flex flex-col items-center py-1 text-slate-600 dark:text-slate-400 hover:text-amber-600 transition transform active:scale-90">
+        <span class="text-sm">🔔</span>
+        <span class="text-[10px] font-semibold mt-0.5">Reminder</span>
+      </button>
+      <button onclick="switchTab('kontribusi')" class="flex flex-col items-center py-1 text-slate-600 dark:text-slate-400 hover:text-emerald-800 transition transform active:scale-90">
+        <span class="text-sm">✍️</span>
+        <span class="text-[10px] font-semibold mt-0.5">Tulisan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MODAL ABOUT US (TERBARU) ================= -->
+  <div id="modalAbout" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div>
+          <h3 class="font-bold text-lg text-emerald-900 dark:text-emerald-300">About Us</h3>
+          <p class="text-xs text-amber-600 font-medium">Research and Digital of Qur'an</p>
+        </div>
+        <button onclick="closeModal('modalAbout')" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+      </div>
+      <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-3 leading-relaxed max-h-[60vh] overflow-y-auto">
+        <p>
+          Research and Digital of Qur'an merupakan platform digital yang hadir sebagai ruang belajar, eksplorasi, dan berbagi pengetahuan seputar Al-Qur'an.
+        </p>
+        <p>
+          Platform ini menyediakan berbagai fitur, mulai dari Ensiklopedia Ulumul Qur'an, Bedah Tafsir, Uji Pemahaman, Self Reminder, hingga ruang publikasi bagi pengguna untuk membagikan karya tulis dan hasil pemikirannya.
+        </p>
+        <p>
+          Kami berupaya menghadirkan pembelajaran Al-Qur'an yang informatif, interaktif, dan mudah diakses oleh masyarakat umum maupun kalangan akademisi.
+        </p>
+      </div>
+      <div class="pt-2 text-right">
+        <button onclick="closeModal('modalAbout')" class="bg-emerald-900 text-white text-xs font-semibold px-4 py-2 rounded-xl">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL HUBUNGI KAMI (GMAIL BARU) ================= -->
+  <div id="modalContact" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-3 animate-fade-in text-xs sm:text-sm">
+      <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-2">
+        <h3 class="font-bold text-base text-emerald-900 dark:text-emerald-300">✉️ Hubungi Kami</h3>
+        <button onclick="closeModal('modalContact')" class="text-slate-400 hover:text-slate-700">✕</button>
+      </div>
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+        Punya masukan, pertanyaan, atau ingin berdiskusi seputar pengembangan platform ini? Silakan hubungi kami melalui email di bawah:
+      </p>
+      <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs text-center text-amber-600 dark:text-amber-400 font-semibold select-all">
+        rinidwi.tkj@gmail.com
+      </div>
+      <div class="pt-2 text-right">
+        <button onclick="closeModal('modalContact')" class="bg-emerald-900 text-white text-xs font-semibold px-4 py-2 rounded-xl">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+   <script>
+    // Database Istilah Ensiklopedia (Silakan tambah hingga 51 kata dengan format yang sama)
+        const ensiklopediaData = [
+      {
+        id: 1,
+        kata: "Ahad",
+        arab: "آحاد",
+        singkat: "Riwayat yang jumlah perawinya tidak mencapai derajat mutawatir.",
+        panjang: "Riwayat yang jumlah perawinya tidak mencapai derajat mutawatir; tetap dapat menjadi dalil jika memenuhi syarat keshahihan.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 2,
+        kata: "Asbabun Nuzul",
+        arab: "أسباب النزول",
+        singkat: "Latar belakang atau sebab turunnya suatu ayat.",
+        panjang: "Latar belakang atau sebab turunnya suatu ayat. Membantu memahami maksud ayat, tetapi hukum ayat tetap berlaku umum.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 3,
+        kata: "Badi'",
+        arab: "البديع",
+        singkat: "Cabang balaghah tentang keindahan gaya bahasa, irama, dan struktur kalimat.",
+        panjang: "Cabang balaghah tentang keindahan gaya bahasa, irama, dan struktur kalimat.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 4,
+        kata: "Balaghah",
+        arab: "البلاغة",
+        singkat: "Ilmu keindahan dan kefasihan bahasa Arab.",
+        panjang: "Ilmu keindahan dan kefasihan bahasa Arab; membantu memahami gaya bahasa dan kemukjizatan Al-Qur'an.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 5,
+        kata: "Bayan",
+        arab: "البيان",
+        singkat: "Cabang balaghah tentang cara menyampaikan makna, mencakup majaz, kinayah, dan tasybih.",
+        panjang: "Cabang balaghah tentang cara menyampaikan makna, mencakup majaz, kinayah, dan tasybih.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 6,
+        kata: "Gharib al-Qur'an",
+        arab: "غريب القرآن",
+        singkat: "Kata-kata asing, jarang dipakai, atau tidak lazim dalam Al-Qur'an.",
+        panjang: "Kata-kata asing, jarang dipakai, atau tidak lazim; ilmunya membantu memahami makna kosakata Al-Qur'an.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 7,
+        kata: "Hakikat",
+        arab: "الحقيقة",
+        singkat: "Makna sebenarnya atau asli sebuah kata sebelum digunakan secara kiasan.",
+        panjang: "Makna sebenarnya atau asli sebuah kata sebelum digunakan secara kiasan.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 8,
+        kata: "Homonim",
+        arab: "اللفظ المشترك",
+        singkat: "Kata yang bermakna serupa atau mirip bunyinya.",
+        panjang: "Kata yang bermakna serupa atau mirip bunyinya; penting agar tidak salah menafsirkan ayat.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 9,
+        kata: "I'jazul Qur'an",
+        arab: "إعجاز القرآن",
+        singkat: "Kemukjizatan Al-Qur'an dan ketidakmampuan manusia membuat karya setara.",
+        panjang: "Kemukjizatan Al-Qur'an, yakni ketidakmampuan manusia membuat karya setara dalam bahasa, kandungan, hukum, dan petunjuknya.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 10,
+        kata: "I'rab al-Qur'an",
+        arab: "إعراب القرآن",
+        singkat: "Kajian tata bahasa (nahwu) dalam Al-Qur'an.",
+        panjang: "Kajian tata bahasa (nahwu) dalam Al-Qur'an untuk memahami fungsi kata dan struktur kalimat ayat.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 11,
+        kata: "Ijma'",
+        arab: "الإجماع",
+        singkat: "Kesepakatan para ulama dalam menetapkan hukum atau memahami suatu masalah.",
+        panjang: "Kesepakatan para ulama dalam menetapkan hukum atau memahami suatu masalah; salah satu rujukan penafsiran.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 12,
+        kata: "Ijtihad",
+        arab: "الاجتهاد",
+        singkat: "Upaya sungguh-sungguh ulama menetapkan hukum atau memahami dalil.",
+        panjang: "Upaya sungguh-sungguh ulama menetapkan hukum atau memahami dalil; harus dilakukan orang yang menguasai bahasa Arab dan kaidah syariat.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an; Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 13,
+        kata: "Israiliyat",
+        arab: "الإسرائيليات",
+        singkat: "Cerita atau keterangan yang berasal dari tradisi Bani Israil.",
+        panjang: "Cerita atau keterangan yang berasal dari tradisi Bani Israil. Boleh dikutip bila tidak bertentangan dengan Al-Qur'an dan hadis sahih, tetapi tidak menjadi dalil utama.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 14,
+        kata: "Isti'arah",
+        arab: "الاستعارة",
+        singkat: "Majas perumpamaan; kata digunakan dalam makna kiasan.",
+        panjang: "Majas perumpamaan; kata digunakan bukan dalam makna hakikinya melainkan makna kiasan.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an; Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 15,
+        kata: "Isti'nad",
+        arab: "الإستناد",
+        singkat: "Penggunaan dalil atau rujukan dalam penafsiran.",
+        panjang: "Penggunaan dalil atau rujukan dalam penafsiran agar tidak berdasar pendapat pribadi tanpa dasar.",
+        rujukan: "Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 16,
+        kata: "Istinbat",
+        arab: "الاستنباط",
+        singkat: "Penggalian hukum atau makna dari dalil.",
+        panjang: "Penggalian hukum atau makna dari dalil; bagian penting tafsir dan ushul fiqih.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 17,
+        kata: "Jam'ul Qur'an",
+        arab: "جمع القرآن",
+        singkat: "Pengumpulan Al-Qur'an melalui hafalan maupun penulisan.",
+        panjang: "Pengumpulan Al-Qur'an, baik melalui hafalan para sahabat maupun penulisan pada lembaran, batu, kulit, dan media lain.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 18,
+        kata: "Kitabah",
+        arab: "الكتابة",
+        singkat: "Proses penulisan wahyu pada masa Nabi saw.",
+        panjang: "Proses penulisan wahyu. Pada masa Nabi saw. para sahabat menuliskan ayat segera setelah turun, meski belum terkumpul dalam satu mushaf.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 19,
+        kata: "Madaniyah",
+        arab: "المدنية",
+        singkat: "Surah atau ayat yang turun setelah hijrah ke Madinah.",
+        panjang: "Surah atau ayat yang turun setelah hijrah; banyak membahas hukum, muamalah, ibadah, dan pengaturan masyarakat.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 20,
+        kata: "Majaz",
+        arab: "المجاز",
+        singkat: "Makna kiasan, bukan makna hakiki.",
+        panjang: "Makna kiasan, bukan makna hakiki; harus didukung dalil atau petunjuk konteks ayat.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 21,
+        kata: "Makkiyah",
+        arab: "المكية",
+        singkat: "Surah atau ayat yang turun sebelum hijrah ke Madinah.",
+        panjang: "Surah atau ayat yang turun sebelum hijrah ke Madinah; umumnya menekankan akidah, tauhid, akhirat, dan kisah para nabi.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 22,
+        kata: "Matan",
+        arab: "المتن",
+        singkat: "Isi atau teks suatu riwayat.",
+        panjang: "Isi atau teks riwayat; diteliti bersama sanad untuk memastikan keabsahan dan pemahamannya.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 23,
+        kata: "Maudu'",
+        arab: "الموضوع",
+        singkat: "Hadis atau riwayat palsu.",
+        panjang: "Hadis atau riwayat palsu yang tidak boleh menjadi dasar tafsir karena bukan berasal dari Nabi saw.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 24,
+        kata: "Ma'ani",
+        arab: "المعاني",
+        singkat: "Cabang balaghah tentang makna dan ketepatan ungkapan.",
+        panjang: "Cabang balaghah tentang makna dan ketepatan ungkapan sesuai situasi pembicaraan.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 25,
+        kata: "Mufassal",
+        arab: "المفصل",
+        singkat: "Ayat yang penjelasannya sudah terperinci.",
+        panjang: "Ayat yang penjelasannya sudah terperinci; dapat menjelaskan ayat mujmal.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 26,
+        kata: "Muhkam",
+        arab: "المحكم",
+        singkat: "Ayat yang maknanya jelas dan tidak mengandung keraguan.",
+        panjang: "Ayat yang maknanya jelas, tidak mengandung keraguan, dan menjadi rujukan utama memahami Al-Qur'an.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 27,
+        kata: "Mujmal",
+        arab: "المجمل",
+        singkat: "Ayat yang ringkas dan memerlukan penjelasan.",
+        panjang: "Ayat yang ringkas dan memerlukan penjelasan dari ayat lain, hadis, atau penjelasan Nabi saw.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 28,
+        kata: "Munkar",
+        arab: "المنكر",
+        singkat: "Riwayat yang sangat lemah karena bertentangan dengan riwayat sahih.",
+        panjang: "Riwayat yang sangat lemah karena bertentangan dengan riwayat yang lebih sahih.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 29,
+        kata: "Mushaf",
+        arab: "المصحف",
+        singkat: "Salinan Al-Qur'an yang disusun dan ditulis dalam bentuk kitab.",
+        panjang: "Salinan Al-Qur'an yang telah disusun dan ditulis dalam bentuk kitab. Berasal dari kata shuhuf (lembaran-lembaran tulisan).",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 30,
+        kata: "Musykil",
+        arab: "المشكل",
+        singkat: "Ayat yang maknanya tersembunyi karena kesulitan kata atau struktur.",
+        panjang: "Ayat yang maknanya tersembunyi karena kesulitan pada kata, struktur, atau konteks; perlu penjelasan ayat lain, hadis, atau ulama.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 31,
+        kata: "Mutasyabih",
+        arab: "المتشابه",
+        singkat: "Ayat yang maknanya tidak sejelas atau mengandung beberapa kemungkinan.",
+        panjang: "Ayat yang maknanya tidak sejelas atau mengandung beberapa kemungkinan; harus ditafsirkan hati-hati dan tidak dipaksakan.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 32,
+        kata: "Mutawatir",
+        arab: "المتواتر",
+        singkat: "Riwayat yang diriwayatkan banyak perawi pada setiap tingkatan.",
+        panjang: "Riwayat yang diriwayatkan banyak perawi pada setiap tingkatan sehingga mustahil mereka bersepakat berdusta. Riwayat Al-Qur'an bersifat mutawatir.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 33,
+        kata: "Mu'rab",
+        arab: "المعرب",
+        singkat: "Kata yang berubah harakat akhirnya sesuai kedudukannya.",
+        panjang: "Kata yang berubah harakat akhirnya sesuai kedudukannya dalam kalimat; berkaitan erat dengan nahwu.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 34,
+        kata: "Nahwu",
+        arab: "النحو",
+        singkat: "Ilmu tata bahasa Arab tentang bentuk dan fungsi kata.",
+        panjang: "Ilmu tata bahasa Arab tentang bentuk dan fungsi kata dalam kalimat; kesalahan baca dapat mengubah makna ayat.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an; Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+          {
+            id: 35,
+        kata: "Nasikh",
+        arab: "الناسخ",
+        singkat: "Ayat yang menghapus atau mengganti hukum ayat sebelumnya.",
+        panjang: "Ayat yang menghapus atau mengganti hukum ayat sebelumnya; harus lebih akhir turunnya dan berdalil kuat.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 36,
+        kata: "Nuzul",
+        arab: "النزول",
+        singkat: "Peristiwa turunnya ayat atau surah Al-Qur'an.",
+        panjang: "Peristiwa turunnya ayat atau surah. Kajiannya meliputi waktu, tempat, dan keadaan turunnya ayat yang membantu memahami konteks.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 37,
+        kata: "Qira'at",
+        arab: "القراءات",
+        singkat: "Cara membaca Al-Qur'an yang diriwayatkan secara sahih.",
+        panjang: "Cara membaca Al-Qur'an yang diriwayatkan secara sahih dari Nabi saw. Perbedaannya adalah perbedaan bacaan yang sah, bukan perbedaan teks.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 38,
+        kata: "Qiyas",
+        arab: "القياس",
+        singkat: "Penetapan hukum melalui analogi dari dalil yang ada.",
+        panjang: "Penetapan hukum melalui analogi dari dalil yang ada, bila terdapat persamaan sebab dan sifat.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 39,
+        kata: "Rasm Utsmani",
+        arab: "الرسم العثماني",
+        singkat: "Kaidah ejaan penulisan mushaf standar masa Utsman.",
+        panjang: "Kaidah ejaan penulisan mushaf yang ditetapkan pada masa Khalifah Utsman bin Affan sebagai standar agar bacaan terjaga.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 40,
+        kata: "Riwayat",
+        arab: "الرواية",
+        singkat: "Penyampaian bacaan atau keterangan dari perawi.",
+        panjang: "Penyampaian bacaan, hadis, atau keterangan dari seorang perawi kepada perawi berikutnya; dalam qira'at menunjukkan jalur perawian bacaan tertentu.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 41,
+        kata: "Sanad",
+        arab: "السند",
+        singkat: "Rantai perawi yang menyampaikan suatu riwayat.",
+        panjang: "Rantai perawi yang menyampaikan suatu riwayat; penting untuk menelusuri keaslian hadis, qira'at, dan pendapat tafsir.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 42,
+        kata: "Sharaf",
+        arab: "الصرف",
+        singkat: "Ilmu perubahan bentuk dan pembentukan kata Arab.",
+        panjang: "Ilmu perubahan bentuk dan pembentukan kata Arab; membantu memahami asal kata dan turunannya.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 43,
+        kata: "Sinonim",
+        arab: "المرادف",
+        singkat: "Padanan kata bermakna sama atau mendekati.",
+        panjang: "Padanan kata bermakna sama atau mendekati; memperjelas makna dan memperkaya gaya bahasa.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 44,
+        kata: "Syadz",
+        arab: "الشاذ",
+        singkat: "Riwayat yang bertentangan dengan riwayat yang lebih kuat.",
+        panjang: "Riwayat yang bertentangan dengan riwayat yang lebih kuat atau lebih banyak perawinya.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 45,
+        kata: "Tadrij",
+        arab: "التدريج",
+        singkat: "Penurunan ayat secara berangsur-angsur.",
+        panjang: "Penurunan ayat secara berangsur-angsur untuk memudahkan hafalan, memperkuat iman, dan menyesuaikan hukum dengan perkembangan masyarakat.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+      id: 46,
+        kata: "Tafsir",
+        arab: "التفسير",
+        singkat: "Penjelasan makna ayat Al-Qur'an.",
+        panjang: "Penjelasan makna ayat Al-Qur'an. Menurut az-Zarkasyi, tafsir adalah ilmu untuk memahami Kitab Allah, menjelaskan maknanya, serta menggali hukum dan hikmahnya.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an; Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 47,
+        kata: "Tafsir al-Adabi al-Ijtima'i",
+        arab: "التفسير الأدبي الاجتماعي",
+        singkat: "Tafsir yang menyoroti aspek sosial, budaya, dan kemasyarakatan.",
+        panjang: "Tafsir yang menyoroti aspek sosial, budaya, dan kemasyarakatan dalam ayat.",
+        rujukan: "Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 48,
+        kata: "Tafsir al-'Ilmi",
+        arab: "التفسير العلمي",
+        singkat: "Tafsir yang mengaitkan ayat dengan pengetahuan ilmiah.",
+        panjang: "Tafsir yang mengaitkan ayat dengan pengetahuan ilmiah; harus hati-hati agar tidak memaksakan makna sesuai teori yang bisa berubah.",
+        rujukan: "Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 49,
+        kata: "Tafsir bi al-Ma'tsur",
+        arab: "التفسير بالمأثور",
+        singkat: "Tafsir berdasarkan Al-Qur'an, hadis sahih, dan sahabat.",
+        panjang: "Tafsir berdasarkan Al-Qur'an, hadis sahih, pendapat sahabat dan tabi'in; dianggap paling kuat karena berpijak pada riwayat.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 50,
+        kata: "Tafsir bi al-Ra'yi",
+        arab: "التفسير بالرأي",
+        singkat: "Tafsir dengan ijtihad dan nalar yang berlandaskan kaidah.",
+        panjang: "Tafsir dengan ijtihad dan nalar setelah memperhatikan dalil, bahasa, dan kaidah syariat; boleh bila didasarkan kaidah yang benar.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 51,
+        kata: "Tafsir bil Maqashid",
+        arab: "التفسير بالمقاصد",
+        singkat: "Tafsir yang menekankan tujuan dan hikmah ayat secara menyeluruh.",
+        panjang: "Tafsir yang menekankan tujuan, maksud, dan hikmah ayat secara menyeluruh.",
+        rujukan: "Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 52,
+        kata: "Tahaddi",
+        arab: "التحدي",
+        singkat: "Tantangan Al-Qur'an kepada manusia dan jin.",
+        panjang: "Tantangan Al-Qur'an kepada manusia dan jin untuk membuat yang serupa dengannya.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 53,
+        kata: "Ta'wil",
+        arab: "التأويل",
+        singkat: "Penafsiran makna yang lebih mendalam atau interpretatif.",
+        panjang: "Penafsiran makna yang lebih mendalam atau interpretatif; harus didukung bahasa Arab, konteks ayat, hadis, dan kaidah syariat.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an; Imam ar-Raghib al-Isfahani, Al-Mufradat fi Gharib al-Qur'an"
+      },
+      {
+        id: 54,
+        kata: "Tahrif",
+        arab: "التحريف",
+        singkat: "Perubahan atau pemalsuan teks maupun makna suatu kitab.",
+        panjang: "Perubahan atau pemalsuan teks maupun makna suatu kitab; menjadi peringatan agar penafsiran tidak menyimpang.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 55,
+        kata: "Tahrif Lafzi",
+        arab: "التحريف اللفظي",
+        singkat: "Perubahan pada lafal, redaksi, atau kata-kata kitab.",
+        panjang: "Perubahan pada lafal, redaksi, atau kata-kata kitab.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 56,
+        kata: "Tahrif Ma'nawi",
+        arab: "التحريف المعنوي",
+        singkat: "Perubahan makna tanpa mengubah lafal.",
+        panjang: "Perubahan makna tanpa mengubah lafal, misalnya menafsirkan menyimpang dari konteks yang benar.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 57,
+        kata: "Tanzil",
+        arab: "التنزيل",
+        singkat: "Penurunan Al-Qur'an secara bertahap.",
+        panjang: "Penurunan Al-Qur'an dari Allah kepada Nabi Muhammad saw. secara bertahap selama sekitar 23 tahun, menegaskan bahwa Al-Qur'an adalah firman Allah.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 58,
+        kata: "Tasybih",
+        arab: "التشبيه",
+        singkat: "Penyerupaan atau perbandingan dua hal.",
+        panjang: "Penyerupaan atau perbandingan dua hal untuk menjelaskan makna yang sulit dipahami langsung.",
+        rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
+      },
+      {
+        id: 59,
+        kata: "Wahyu",
+        arab: "الوحي",
+        singkat: "Petunjuk atau firman Allah yang disampaikan kepada nabi.",
+        panjang: "Petunjuk atau firman Allah yang disampaikan kepada nabi. Dalam konteks Al-Qur'an, wahyu adalah firman Allah yang diturunkan kepada Nabi Muhammad saw. melalui Malaikat Jibril. Pembahasannya penting karena menyangkut asal-usul dan keotentikan Al-Qur'an.",
+        rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an"
+      }
+    ];
+
+    // Kontrol Menu Samping & Tema Gelap
+    function toggleDrawer() {
+      document.getElementById('sideDrawer').classList.toggle('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.toggle('hidden');
+    }
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('rda_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('themeText').textContent = isDark ? 'Mode Terang' : 'Mode Gelap';
+    }
+    if (localStorage.getItem('rda_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeIcon').textContent = '☀️';
+      document.getElementById('themeText').textContent = 'Mode Terang';
+    }
+    function openModal(id) {
+      document.getElementById('sideDrawer').classList.add('translate-x-full');
+      document.getElementById('drawerBackdrop').classList.add('hidden');
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // Navigasi Utama
+    function switchTab(tabName) {
+      if (tabName === 'ensiklopedia') {
+        openEnsiklopediaPage(); // Membuka halaman penuh baru
+      } else {
+        const container = document.getElementById('tabContent');
+        container.innerHTML = `<div class="py-4 animate-fade-in"><span class="text-xs font-bold text-emerald-700">MODUL AKTIF</span><h3 class="text-lg font-bold capitalize">${tabName}</h3><p class="text-xs text-slate-500">Konten modul ini sedang disiapkan.</p></div>`;
+       document.getElementById('workspaceArea').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Membuka Halaman Penuh Khusus Ensiklopedia (Efek Ganti Halaman / Buka Buku)
+    function openEnsiklopediaPage() {
+      let page = document.getElementById('fullBookPage');
+      if (!page) {
+        page = document.createElement('div');
+        page.id = 'fullBookPage';
+        page.className = 'fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 overflow-y-auto p-4 sm:p-6 transition-transform duration-300 transform translate-x-full';
+        document.body.appendChild(page);
+      }
+
+      page.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5 pb-20">
+          <!-- Header Halaman Baru -->
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 sticky top-0 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-md z-10 pt-2">
+            <button onclick="closeBookPage()" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              ← Beranda
+            </button>
+            <div class="text-right">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Kamus Akademik</span>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Ensiklopedia Ulumul Qur'an</h2>
+            </div>
+          </div>
+
+          <!-- Kotak Pencarian -->
+          <div class="bg-white dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <input type="text" oninput="filterBookEns(this.value)" placeholder="🔍 Cari istilah (misal: Nasikh, Makkiyah)..." class="w-full text-xs sm:text-sm p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-transparent focus:outline-none focus:border-emerald-600">
+          </div>
+
+          <!-- Daftar Istilah -->
+          <div id="bookListContainer" class="space-y-3">
+            ${renderEnsListItems("")}
+          </div>
+        </div>
+      `;
+
+      // Animasi geser masuk dari kanan ke kiri
+      setTimeout(() => {
+        page.classList.remove('translate-x-full');
+      }, 10);
+    }
+
+    // Menampilkan Daftar Istilah
+    function renderEnsListItems(keyword) {
+      const filtered = ensiklopediaData.filter(item => 
+        item.kata.toLowerCase().includes(keyword.toLowerCase()) ||
+        item.singkat.toLowerCase().includes(keyword.toLowerCase())
+      );
+
+      if (filtered.length === 0) {
+        return `<p class="text-xs text-center text-slate-500 py-8">Istilah tidak ditemukan.</p>`;
+      }
+
+      return filtered.map(item => `
+        <div onclick="openDetailEnsiklopedia(${item.id})" class="cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-600 rounded-2xl p-4 transition-all duration-300 shadow-sm hover:shadow-md space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white">${item.kata}</h4>
+            <span class="font-arabic text-xl sm:text-2xl text-emerald-800 dark:text-emerald-300">${item.arab}</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${item.singkat}</p>
+          <p class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 pt-1">Baca penjelasan & rujukan kitab →</p>
+        </div>
+      `).join('');
+    }
+
+    function filterBookEns(val) {
+      document.getElementById('bookListContainer').innerHTML = renderEnsListItems(val);
+    }
+
+    // Menutup Halaman Penuh (Kembali ke Beranda)
+    function closeBookPage() {
+      const page = document.getElementById('fullBookPage');
+      if (page) {
+        page.classList.add('translate-x-full');
+        setTimeout(() => page.remove(), 300);
+      }
+    }
+
+    // Pop-up Penjelasan Lengkap & Kitab Rujukan saat Istilah Diklik
+    function openDetailEnsiklopedia(id) {
+      const item = ensiklopediaData.find(d => d.id === id);
+      if (!item) return;
+      let modal = document.getElementById('modalDetailEns');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modalDetailEns';
+        modal.className = 'fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4';
+        document.body.appendChild(modal);
+      }
+
+      modal.innerHTML = `
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade-in max-h-[85vh] overflow-y-auto">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div>
+              <h3 class="font-bold text-lg text-emerald-900 dark:text-emerald-300">${item.kata}</h3>
+              <p class="font-arabic text-2xl text-amber-600 mt-0.5">${item.arab}</p>
+            </div>
+            <button onclick="document.getElementById('modalDetailEns').remove()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
+          </div>
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            <div>
+              <p class="font-bold text-slate-900 dark:text-white mb-1">Penjelasan Mendalam:</p>
+              <p>${item.panjang}</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900/50 space-y-1">
+              <p class="font-bold text-amber-800 dark:text-amber-400 text-xs">📚 Sumber Rujukan Kitab:</p>
+              <p class="text-xs italic">${item.rujukan}</p>
+            </div>
+          </div>
+          <div class="pt-2 text-right">
+            <button onclick="document.getElementById('modalDetailEns').remove()" class="bg-emerald-900 text-white text-xs font-semibold px-4 py-2 rounded-xl">Tutup</button>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

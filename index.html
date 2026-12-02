@@ -343,7 +343,7 @@
         rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an"
       },
       {
-        id: 7,
+id: 7,
         kata: "Hakikat",
         arab: "الحقيقة",
         singkat: "Makna sebenarnya atau asli sebuah kata sebelum digunakan secara kiasan.",
@@ -495,7 +495,7 @@
         rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
       },
       {
-        id: 26,
+      id: 26,
         kata: "Muhkam",
         arab: "المحكم",
         singkat: "Ayat yang maknanya jelas dan tidak mengandung keraguan.",
@@ -614,8 +614,8 @@
         panjang: "Penyampaian bacaan, hadis, atau keterangan dari seorang perawi kepada perawi berikutnya; dalam qira'at menunjukkan jalur perawian bacaan tertentu.",
         rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
       },
-      {
-        id: 41,
+        {
+          id: 41,
         kata: "Sanad",
         arab: "السند",
         singkat: "Rantai perawi yang menyampaikan suatu riwayat.",
@@ -655,8 +655,7 @@
         rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an"
       },
       {
-      
-        id: 46,
+      id: 46,
         kata: "Tafsir",
         arab: "التفسير",
         singkat: "Penjelasan makna ayat Al-Qur'an.",
@@ -805,8 +804,7 @@
         document.getElementById('workspaceArea').scrollIntoView({ behavior: 'smooth' });
       }
     }
-
-    // Membuka Halaman Penuh Khusus Ensiklopedia (Efek Ganti Halaman / Buka Buku)
+        // Membuka Halaman Penuh Khusus Ensiklopedia (Efek Ganti Halaman / Buka Buku)
     function openEnsiklopediaPage() {
       let page = document.getElementById('fullBookPage');
       if (!page) {
@@ -894,9 +892,8 @@
         modal.id = 'modalDetailEns';
         modal.className = 'fixed inset-0 z-[60] bg-black/60 flex items-center justify-center p-4';
         document.body.appendChild(modal);
-      }
-
-      modal.innerHTML = `
+     }
+     modal.innerHTML = `
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-fade-in max-h-[85vh] overflow-y-auto">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
             <div>
@@ -921,7 +918,7 @@
         </div>
       `;
     }
-          // Database Kurasi Khusus Asbabun Nuzul & Komparasi Tafsir
+    // Database Kurasi Khusus Asbabun Nuzul & Komparasi Tafsir
     const kurasiTafsir = {
       "1:1": {
         asbabun_nuzul: "Merupakan ayat pembuka (Ummul Qur'an) yang diturunkan di Makkah sebagai pengajaran adab memulai segala aktivitas dengan menyebut nama Allah.",
@@ -1022,72 +1019,88 @@
       renderSurahCards(filtered);
     }
 
-    // 2. Membuka Isi Ayat & Tafsir dengan Fitur Salin, Bagikan, dan Simpan (Bookmark)
+          // 2. Membuka Isi Ayat dengan Audio Per Ayat & Informasi Qari
     async function openDetailSurah(nomorSurah) {
       const container = document.getElementById('surahListContainer');
+      if (!container) return;
       container.className = 'space-y-4';
-      container.innerHTML = `<p class="text-xs text-center text-slate-500 py-10">Memuat ayat dan tafsir surah...</p>`;
-      document.getElementById('searchSurahInput').parentElement.style.display = 'none';
+      container.innerHTML = `<p class="text-xs text-center text-slate-500 py-10">Memuat ayat, audio, dan tafsir...</p>`;
+      
+      const searchInput = document.getElementById('searchSurahInput');
+      if (searchInput && searchInput.parentElement) {
+        searchInput.parentElement.style.display = 'none';
+      }
 
       try {
-        const [resAyat, resTafsir] = await Promise.all([
-          fetch(`https://equran.id/api/v2/surat/${nomorSurah}`),
-          fetch(`https://equran.id/api/v2/tafsir/${nomorSurah}`)
-        ]);
-        const dataSurah = (await resAyat.json()).data;
-        const dataTafsir = (await resTafsir.json()).data.tafsir;
+        const resAyat = await fetch(`https://equran.id/api/v2/surat/${nomorSurah}`);
+        const jsonAyat = await resAyat.json();
+        const dataSurah = jsonAyat.data;
+
+        const resTafsir = await fetch(`https://equran.id/api/v2/tafsir/${nomorSurah}`);
+        const jsonTafsir = await resTafsir.json();
+        const dataTafsir = jsonTafsir.data.tafsir;
 
         let ayatHTML = dataSurah.ayat.map((a, idx) => {
           const key = `${nomorSurah}:${a.nomorAyat}`;
-          const kurasi = kurasiTafsir[key];
-          const tafsirText = dataTafsir[idx] ? dataTafsir[idx].teks : "Tafsir sedang dimuat.";
+          const kurasi = (typeof kurasiTafsir !== 'undefined') ? kurasiTafsir[key] : null;
+          const tafsirText = dataTafsir[idx] ? dataTafsir[idx].teks : "Tafsir Tahlili sedang dimuat.";
           const statusTurun = dataSurah.tempatTurun;
 
-          const asbabunNuzulContent = kurasi ? kurasi.asbabun_nuzul : "Belum ada riwayat khusus tersendiri (masuk dalam kategori umum turunnya ayat berdasarkan konteks surah).";
-          const klasikContent = kurasi ? kurasi.klasik : "Merujuk pada pendekatan penafsiran ulama salaf dan klasik (seperti Tafsir Ibnu Katsir dan Al-Jalalain) yang berfokus pada kebahasaan dan asar.";
-          const kontemporerContent = kurasi ? kurasi.kontemporer : "Relevan dengan konteks kekinian, memberikan kerangka etika, spiritual, dan sosial bagi pembaca modern.";
+          // Mengambil audio per ayat (Qari: Mahmud Khalil Al-Husary / Misyari Rasyid)
+          const audioPerAyat = (a.audio && a.audio['05']) ? a.audio['05'] : (a.audio ? Object.values(a.audio)[0] : '');
+
+          const asbabunNuzulContent = kurasi && kurasi.asbabun_nuzul ? kurasi.asbabun_nuzul : "Ayat ini merupakan bagian dari rangkaian petunjuk umum dalam surah.";
+          const temaAyat = kurasi && kurasi.tema ? kurasi.tema : "Ayat Normatif / Umum";
+          
+          let temaBg = "bg-emerald-800 text-white";
+          if (temaAyat.toLowerCase().includes("hukum")) temaBg = "bg-amber-800 text-white";
+          else if (temaAyat.toLowerCase().includes("aqidah") || temaAyat.toLowerCase().includes("tauhid")) temaBg = "bg-blue-800 text-white";
+          else if (temaAyat.toLowerCase().includes("kisah")) temaBg = "bg-purple-800 text-white";
 
           const textToShare = `QS. ${dataSurah.namaLatin} Ayat ${a.nomorAyat}\n\n${a.teksArab}\n\n"${a.teksIndonesia}"\n\n(RDA Studio)`;
 
           return `
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
-              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-900 text-white">QS. ${dataSurah.namaLatin}: ${a.nomorAyat}</span>
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2 flex-wrap gap-2">
+                <div class="flex items-center space-x-2">
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-900 text-white">QS. ${dataSurah.namaLatin}: ${a.nomorAyat}</span>
+                  <span class="text-[10px] font-bold px-2.5 py-1 rounded-lg ${temaBg}">${temaAyat}</span>
+                </div>
                 <div class="flex items-center space-x-2">
                   <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${statusTurun}</span>
-                  
-                  <!-- Tombol Aksi -->
-                  <button onclick="copyAyatText('${encodeURIComponent(textToShare)}')" title="Salin Ayat" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition text-xs">📋</button>
-                  <button onclick="shareAyatText('${encodeURIComponent(textToShare)}')" title="Bagikan Ayat" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition text-xs">🔗</button>
-                  <button onclick="saveBookmark('${dataSurah.namaLatin}', ${a.nomorAyat}, '${encodeURIComponent(textToShare)}')" title="Simpan Ayat" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-amber-500 transition text-xs">⭐</button>
+                  <button onclick="copyAyatText('${encodeURIComponent(textToShare)}')" title="Salin" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs">📋</button>
+                  <button onclick="saveBookmark('${dataSurah.namaLatin}', ${a.nomorAyat}, '${encodeURIComponent(textToShare)}')" title="Simpan" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-amber-500 text-xs">⭐</button>
                 </div>
               </div>
-
+              
               <p class="font-arabic text-2xl sm:text-3xl text-right text-slate-900 dark:text-white leading-loose pt-1">${a.teksArab}</p>
+              
+              <!-- Audio Murotal Per Ayat dengan Label Qari -->
+              ${audioPerAyat ? `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between py-2 px-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-100 dark:border-slate-800 gap-2">
+                  <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-semibold">🎧 Qari: Mahmud Khalil Al-Husary</span>
+                  <audio controls class="h-7 w-full sm:w-56 accent-emerald-600">
+                    <source src="${audioPerAyat}" type="audio/mpeg">
+                  </audio>
+                </div>
+              ` : ''}
+
               <p class="text-xs text-emerald-700 dark:text-emerald-400 italic">${a.teksLatin}</p>
               <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">"${a.teksIndonesia}"</p>
-
+              
               <details class="pt-2 border-t border-slate-100 dark:border-slate-800">
-                <summary class="cursor-pointer text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 select-none">
-                  🔍 Lihat Bedah Tafsir & Kajian Komprehensif
+                <summary class="cursor-pointer text-xs font-bold text-emerald-600 dark:text-emerald-400 select-none">
+                  🔍 Tafsir Tahlili & Asbabun Nuzul
                 </summary>
                 <div class="mt-3 space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800">
                   <div class="space-y-1">
                     <p class="font-bold text-slate-900 dark:text-white">📜 Asbabun Nuzul:</p>
                     <p>${asbabunNuzulContent}</p>
                   </div>
-                  <div class="space-y-1">
-                    <p class="font-bold text-emerald-800 dark:text-emerald-400">🏛️ Corak Tafsir Klasik:</p>
-                    <p>${klasikContent}</p>
-                  </div>
-                  <div class="space-y-1">
-                    <p class="font-bold text-amber-600 dark:text-amber-400">💡 Corak Tafsir Kontemporer:</p>
-                    <p>${kontemporerContent}</p>
-                  </div>
                   <hr class="border-slate-200 dark:border-slate-700">
                   <div class="space-y-1">
-                    <p class="font-bold text-slate-900 dark:text-white">📖 Tafsir Tahlili (Kemenag RI):</p>
-                    <p class="whitespace-pre-line">${tafsirText}</p>
+                    <p class="font-bold text-emerald-800 dark:text-emerald-400">💡 Tafsir Tahlili:</p>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300 whitespace-pre-line">${tafsirText}</p>
                   </div>
                 </div>
               </details>
@@ -1095,32 +1108,22 @@
           `;
         }).join('');
 
-      container.innerHTML = `
+        container.innerHTML = `
           <div class="flex items-center justify-between bg-emerald-900 text-white p-4 rounded-2xl shadow-sm">
             <div>
               <h3 class="font-bold text-base sm:text-lg">${dataSurah.namaLatin} (${dataSurah.nama})</h3>
               <p class="text-xs text-emerald-200">${dataSurah.arti} • ${dataSurah.jumlahAyat} Ayat • ${dataSurah.tempatTurun}</p>
             </div>
-         <button onclick="closeBedahPage()" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-400 bg-white text-slate-800 shadow-sm hover:bg-slate-100 transition">
-  ← Beranda
-</button>
-
+            <button onclick="openBedahAyatPage()" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-400 bg-white text-slate-800 shadow-sm hover:bg-slate-100 transition">
+              ← Daftar Surah
+            </button>
           </div>
           ${ayatHTML}
         `;
       } catch (err) {
-        container.innerHTML = `<p class="text-xs text-center text-red-500 py-8">Gagal memuat isi surah.</p>`;
+        console.error(err);
+        container.innerHTML = `<p class="text-xs text-center text-red-500 py-8">Gagal memuat isi surah. Pastikan terhubung ke internet.</p>`;
       }
-    }
-
-    // Fungsi Tombol Salin
-    function copyAyatText(encodedText) {
-      const text = decodeURIComponent(encodedText);
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Ayat berhasil disalin ke clipboard!");
-      }).catch(err => {
-        alert("Gagal menyalin ayat.");
-      });
     }
 
     // Fungsi Tombol Bagikan (Share)
@@ -1152,7 +1155,17 @@
       localStorage.setItem('rda_bookmarks', JSON.stringify(bookmarks));
       alert(`Berhasil menyimpan QS. ${surahName} Ayat ${ayatNo} ke perangkat Anda!`);
     }
+    // Fungsi Tombol Salin Teks Ayat
+    function copyAyatText(encodedText) {
+      const text = decodeURIComponent(encodedText);
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Teks ayat berhasil disalin ke clipboard!");
+      }).catch(err => {
+        console.error("Gagal menyalin teks: ", err);
+      });
+    }
 
+  
     function closeBedahPage() {
       const page = document.getElementById('fullBedahPage');
       if (page) {
@@ -1213,8 +1226,7 @@
           </div>
         </div>
       `;
-
-      setTimeout(() => page.classList.remove('translate-x-full'), 10);
+     setTimeout(() => page.classList.remove('translate-x-full'), 10);
     }
 
     // Menutup Halaman Bookmark
@@ -1236,4 +1248,5 @@
     
   </script>
 </body>
-</html> 
+</html>
+  

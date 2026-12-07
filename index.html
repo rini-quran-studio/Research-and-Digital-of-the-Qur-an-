@@ -343,7 +343,7 @@
         </p>
       </div>
       <div class="pt-2 text-right">
-          <button onclick="closeModal('modalAbout')" class="rounded-none bg-[#6F7F5F] hover:bg-[#6B4F3A] text-[#FFF8E7] text-xs font-semibold px-4 py-2 transition">Tutup</button>
+        <button onclick="closeModal('modalAbout')" class="rounded-none bg-[#6F7F5F] hover:bg-[#6B4F3A] text-[#FFF8E7] text-xs font-semibold px-4 py-2 transition">Tutup</button>
       </div>
     </div>
   </div>
@@ -435,7 +435,7 @@
       { id: 54, kata: "Tahrif", arab: "التحريف", singkat: "Perubahan atau pemalsuan teks maupun makna suatu kitab.", panjang: "Perubahan atau pemalsuan teks maupun makna suatu kitab; menjadi peringatan agar penafsiran tidak menyimpang.", rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an" },
       { id: 55, kata: "Tahrif Lafzi", arab: "التحريف اللفظي", singkat: "Perubahan pada lafal, redaksi, atau kata-kata kitab.", panjang: "Perubahan pada lafal, redaksi, atau kata-kata kitab.", rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an" },
       { id: 56, kata: "Tahrif Ma'nawi", arab: "التحريف المعنوي", singkat: "Perubahan makna tanpa mengubah lafal.", panjang: "Perubahan makna tanpa mengubah lafal, misalnya menafsirkan menyimpang dari konteks yang benar.", rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an" },
-{ id: 57, kata: "Tanzil", arab: "التنزيل", singkat: "Penurunan Al-Qur'an secara bertahap.", panjang: "Penurunan Al-Qur'an dari Allah kepada Nabi Muhammad saw. secara bertahap selama sekitar 23 tahun, menegaskan bahwa Al-Qur'an adalah firman Allah.", rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an" },
+      { id: 57, kata: "Tanzil", arab: "التنزيل", singkat: "Penurunan Al-Qur'an secara bertahap.", panjang: "Penurunan Al-Qur'an dari Allah kepada Nabi Muhammad saw. secara bertahap selama sekitar 23 tahun, menegaskan bahwa Al-Qur'an adalah firman Allah.", rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an" },
       { id: 58, kata: "Tasybih", arab: "التشبيه", singkat: "Penyerupaan atau perbandingan dua hal.", panjang: "Penyerupaan atau perbandingan dua hal untuk menjelaskan makna yang sulit dipahami langsung.", rujukan: "Imam az-Zarkasyi, Al-Burhan fi 'Ulum al-Qur'an" },
       { id: 59, kata: "Wahyu", arab: "الوحي", singkat: "Petunjuk atau firman Allah yang disampaikan kepada nabi.", panjang: "Petunjuk atau firman Allah yang disampaikan kepada nabi. Dalam konteks Al-Qur'an, wahyu adalah firman Allah yang diturunkan kepada Nabi Muhammad saw. melalui Malaikat Jibril. Pembahasannya penting karena menyangkut asal-usul dan keotentikan Al-Qur'an.", rujukan: "Imam as-Suyuthi, Al-Itqan fi 'Ulum al-Qur'an; Imam az-Zarqani, Manahil al-'Irfan fi 'Ulum al-Qur'an" }
     ];
@@ -624,7 +624,8 @@
     function renderPosterGallery() {
       const grid = document.getElementById('posterGalleryGrid');
       if (!grid) return;
- // Pilih 3 poster secara bergilir berdasarkan hari dalam tahun agar berganti otomatis
+
+      // Pilih 3 poster secara bergilir berdasarkan hari dalam tahun agar berganti otomatis
       const sekarang = new Date();
       const awalTahun = new Date(sekarang.getFullYear(), 0, 1);
       const hariKe = Math.floor((sekarang - awalTahun) / (1000 * 60 * 60 * 24));
@@ -696,6 +697,7 @@
             <span class="text-xs font-bold uppercase tracking-wider text-[#6F7F5F]">${item.kategori}</span>
           </div>
 
+
           <!-- Konten Artikel Poster -->
           <div class="p-4 sm:p-6 space-y-5">
             <div class="bg-white border border-[#6B4F3A]/30 p-2 shadow-sm">
@@ -714,23 +716,32 @@
                 Oleh ${item.penulis} • ${item.tanggal} • ${item.waktuBaca}
               </p>
             </div>
+            
+                        <!-- Tombol Aksi: Simpan, Bagikan, Unduh Sejajar -->
+            <div class="flex flex-wrap items-center gap-2 py-3 border-b border-[#6B4F3A]/20">
+                <!-- Tombol Simpan -->
+                <button onclick="saveBookmark('${item.judul.replace(/'/g, "")}', 'Poster', '${encodeURIComponent(shareText)}')" title="Simpan Bookmark" class="flex-1 min-w-[30%] px-2.5 py-2 bg-white border border-[#6B4F3A]/30 text-[#C98262] text-xs font-bold hover:bg-[#C98262]/10 transition flex items-center justify-center space-x-1.5 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                    </svg>
+                    <span>Simpan</span>
+                </button>
 
-            <!-- Tombol Aksi: Simpan, Bagikan, Unduh -->
-            <div class="flex flex-wrap items-center gap-2.5 py-2 border-b border-[#6B4F3A]/20 text-xs font-semibold text-[#6B4F3A]">
-       <button onclick="saveBookmark('${item.judul.replace(/'/g, "")}', 'Poster', '${encodeURIComponent(shareText)}')" title="Simpan Bookmark" class="p-1.5 rounded-none bg-[#FFF8E7] border border-[#6B4F3A]/25 hover:bg-[#C98262]/20 text-[#C98262] transition">
-              <button onclick="sharePosterText('${encodeURIComponent(shareText)}')" class="flex items-center space-x-1.5 px-3 py-1.5 bg-white border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">
-                <svg class="w-4 h-4 text-[#6F7F5F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                </svg>
-                <span>Bagikan</span>
-              </button>
+                <!-- Tombol Bagikan -->
+                <button onclick="sharePosterText('${encodeURIComponent(shareText)}')" class="flex-1 min-w-[30%] flex items-center justify-center space-x-1.5 px-2.5 py-2 bg-white border border-[#6B4F3A]/30 text-[#6F7F5F] text-xs font-bold hover:bg-[#A8B89F]/30 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                    </svg>
+                    <span>Bagikan</span>
+                </button>
 
-              <a href="${item.gambar}" download="${item.judul}.jpg" class="flex items-center space-x-1.5 px-3 py-1.5 bg-white border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">
-                <svg class="w-4 h-4 text-[#C98262]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Unduh</span>
-              </a>
+                <!-- Tombol Unduh -->
+                <a href="${item.gambar}" download="${item.judul}.jpg" class="flex-1 min-w-[30%] flex items-center justify-center space-x-1.5 px-2.5 py-2 bg-white border border-[#6B4F3A]/30 text-[#6B4F3A] text-xs font-bold hover:bg-[#6B4F3A]/10 transition shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span>Unduh</span>
+                </a>
             </div>
 
             <!-- Isi Artikel Penjelasan -->
@@ -963,7 +974,6 @@
                 <button onclick="filterArsipPoster('Akhlak', this)" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-none bg-[#FFF8E7] text-[#6B4F3A] border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">Akhlak & Adab</button>
                 <button onclick="filterArsipPoster('Sains', this)" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-none bg-[#FFF8E7] text-[#6B4F3A] border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">Sains & Qur'an</button>
                 <button onclick="filterArsipPoster('Tadabbur', this)" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-none bg-[#FFF8E7] text-[#6B4F3A] border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">Tadabbur</button>
-                    <button onclick="filterArsipPoster('Tadabbur', this)" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-none bg-[#FFF8E7] text-[#6B4F3A] border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">Tadabbur</button>
                 <button onclick="filterArsipPoster('Renungan', this)" class="filter-btn text-xs font-semibold px-3 py-1.5 rounded-none bg-[#FFF8E7] text-[#6B4F3A] border border-[#6B4F3A]/30 hover:bg-[#A8B89F]/30 transition">Renungan</button>
               </div>
             </div>
@@ -1013,10 +1023,16 @@
             <h4 class="font-bold text-sm sm:text-base text-[#6B4F3A] group-hover:text-[#6F7F5F] transition leading-snug">${item.judul}</h4>
             <p class="text-xs text-[#6F7F5F] leading-relaxed line-clamp-3">${item.ringkasan}</p>
           </div>
-          <div class="px-4 py-2.5 bg-[#FFF8E7] border-t border-[#6B4F3A]/15 flex items-center justify-between text-[11px] text-[#6B4F3A]/80">
-            <span>${item.penulis} • ${item.waktuBaca}</span>
-            <span class="font-bold text-[#C98262]">Buka →</span>
-          </div>
+                            <div class="px-4 py-2.5 bg-[#FFF8E7] border-t border-[#6B4F3A]/15 flex items-center justify-between text-[11px] text-[#6B4F3A]/80">
+                        <span>${item.penulis} • ${item.waktuBaca}</span>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="event.stopPropagation(); saveBookmark('${item.judul.replace(/'/g, "")}', 'Kajian', '${encodeURIComponent(item.judul + '\\n\\n' + (item.ringkasan || ''))}')" title="Simpan" class="px-2 py-1 bg-white border border-[#6B4F3A]/30 text-[#C98262] font-bold text-[10px] hover:bg-[#C98262]/10 transition">
+                                💾 Simpan
+                            </button>
+                            <span class="font-bold text-[#C98262]">Buka →</span>
+                        </div>
+                    </div>
+
         </article>
       `).join('');
     }
@@ -1229,7 +1245,8 @@
         alert('Gagal menyimpan catatan di perangkat ini.');
       }
     }
-function toggleNoteBox(key) {
+
+    function toggleNoteBox(key) {
       const box = document.getElementById(`note-box-${key}`);
       if (box) box.classList.toggle('hidden');
     }
@@ -1522,7 +1539,8 @@ function renderDoaHarianHTML() {
             <h3 class="text-sm font-bold text-[#6B4F3A]">📖 Kisah Teladan & Animasi Nabi</h3>
             <p class="text-[11px] text-[#6F7F5F]">Pilih dan tonton kisah inspiratif para nabi versi bahasa Indonesia di bawah ini!</p>
           </div>
-            <!-- Daftar Pilihan Opsi Kisah Nabi Indonesia -->
+
+          <!-- Daftar Pilihan Opsi Kisah Nabi Indonesia -->
           <div class="space-y-2.5">
             
             <div class="bg-white border border-[#6B4F3A]/25 p-3 flex justify-between items-center shadow-sm">
@@ -2069,3 +2087,6 @@ function renderDoaHarianHTML() {
   </script>
 </body>
 </html>
+           
+    
+            

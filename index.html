@@ -2142,14 +2142,349 @@ function renderDoaHarianHTML() {
         alert('Gagal menghapus item.');
       }
     }
-
-    function clearAllBookmarks() {
-      if (confirm('Yakin ingin menghapus semua konten yang tersimpan?')) {
-        localStorage.removeItem('rda_bookmarks');
-        openSavedBookmarksPage();
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RDA Studio — Research and Digital of Al-Qur'an</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Sora"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          },
+          colors: {
+            sage: '#A8B89F',
+            olive: '#6F7F5F',
+            ivory: '#FFF8E7',
+            terracotta: '#C98262',
+            earthbrown: '#6B4F3A',
+          }
+        }
       }
     }
-    
   </script>
-</body>
-</html>
+  <style>
+    :root {
+      --bg-ivory: #FFF8E7;
+      --bg-sage: #A8B89F;
+      --bg-olive: #6F7F5F;
+      --bg-terracotta: #C98262;
+      --bg-brown: #6B4F3A;
+    }
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--bg-brown);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      scroll-behavior: smooth;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-[#FFF8E7] text-[#6B4F3A] min-h-screen flex flex-col pb-24 selection:bg-[#A8B89F] selection:text-[#6B4F3A]">
+
+  <!-- HEADER ATAS -->
+  <header class="sticky top-0 z-30 bg-[#FFF8E7]/95 backdrop-blur-md border-b border-[#6B4F3A]/20 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      
+      <!-- LOGO & IDENTITAS -->
+      <div class="flex items-center space-x-3">
+        <div class="w-11 h-11 rounded-none border-2 border-[#6B4F3A] overflow-hidden shrink-0 bg-[#6F7F5F] flex items-center justify-center">
+          <img src="logo.jpg" alt="Logo RDA" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <svg class="w-6 h-6 text-[#FFF8E7] hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center space-x-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#6B4F3A] leading-none">
+              RDA Studio
+            </h1>
+            <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-none bg-[#C98262] text-[#FFF8E7]">
+              Beta
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#6F7F5F] font-medium mt-1">
+            Research and Digital of Qur'an
+          </p>
+        </div>
+      </div>
+
+      <!-- TOMBOL GARIS TIGA (MENU) -->
+      <button onclick="toggleDrawer()" aria-label="Buka Menu" class="p-2 rounded-none border border-[#6B4F3A]/30 bg-white/60 hover:bg-[#A8B89F]/30 transition">
+        <svg class="w-6 h-6 text-[#6B4F3A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- SIDE DRAWER MENU -->
+  <div id="drawerBackdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
+  <aside id="sideDrawer" class="fixed top-0 right-0 h-full w-72 bg-[#FFF8E7] z-50 transform translate-x-full transition-transform duration-300 flex flex-col justify-between border-l border-[#6B4F3A]/25">
+    <div>
+      <div class="p-4 border-b border-[#6B4F3A]/20 flex items-center justify-between bg-[#A8B89F]/25">
+        <span class="font-bold text-sm text-[#6B4F3A]">Menu Utama</span>
+        <button onclick="toggleDrawer()" class="p-1.5 rounded-none text-[#6B4F3A] hover:bg-[#6B4F3A]/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="p-3 space-y-1.5 text-sm">
+        <button onclick="openSavedBookmarksPage()" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-none hover:bg-[#A8B89F]/30 font-medium text-[#6B4F3A] transition">
+  <svg class="w-4 h-4 text-[#6F7F5F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+  </svg>
+  <span>Tersimpan</span>
+</button>
+
+        <button onclick="openModal('modalAbout')" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-none hover:bg-[#A8B89F]/30 font-medium text-[#6B4F3A] transition">
+          <svg class="w-4 h-4 text-[#6F7F5F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          <span>About Us</span>
+        </button>
+        <button onclick="openModal('modalContact')" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-none hover:bg-[#A8B89F]/30 font-medium text-[#6B4F3A] transition">
+          <svg class="w-4 h-4 text-[#6F7F5F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>Hubungi Kami</span>
+        </button>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-[#6B4F3A]/20 text-[11px] text-[#6F7F5F]">
+      <p class="font-semibold text-[#6B4F3A]">RDA Studio v1.3</p>
+      <p class="mt-0.5">Palet Earthy Natural Edition</p>
+    </div>
+  </aside>
+
+  <!-- KONTEN UTAMA (BERANDA) -->
+  <main class="max-w-3xl w-full mx-auto px-4 pt-6 space-y-6 flex-1">
+
+    <!-- 1. KOTAK EKSPLORASI ULUMUL QUR'AN & TAFSIR -->
+    <section class="rounded-none bg-[#6F7F5F] border border-[#6B4F3A]/30 text-[#FFF8E7] p-6 animate-fade-in">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#FFF8E7]/80 mb-2">
+        Eksplorasi Ulumul Qur'an & Tafsir
+      </p>
+      <h2 class="text-xl sm:text-2xl font-bold leading-snug text-[#FFF8E7]">
+        Memahami Konteks, Sejarah, dan Metodologi Penafsiran Al-Qur'an
+      </h2>
+      <p class="text-xs sm:text-sm text-[#FFF8E7]/90 mt-2.5 leading-relaxed">
+        Platform pembelajaran interaktif untuk mengenal kaidah Ulumul Qur'an, komparasi corak tafsir, tadabbur harian, dan ruang publikasi tulisan mahasiswa.
+      </p>
+      <div class="mt-5">
+        <button onclick="openModal('modalAbout')" class="rounded-none bg-[#FFF8E7] text-[#6B4F3A] hover:bg-[#A8B89F] hover:text-[#FFF8E7] font-semibold text-xs sm:text-sm px-4 py-2.5 border border-[#6B4F3A]/20 transition">
+          Tentang Platform
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 4 KARTU FITUR UTAMA -->
+    <section class="space-y-3">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-[#6F7F5F]">
+        Fitur Utama RDA Studio
+      </h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Ensiklopedia -->
+        <div onclick="switchTab('ensiklopedia')" class="cursor-pointer rounded-none bg-white border border-[#6B4F3A]/25 hover:border-[#6F7F5F] p-4 transition-all duration-200 hover:bg-[#A8B89F]/15">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-10 h-10 rounded-none bg-[#A8B89F]/30 border border-[#6F7F5F]/30 flex items-center justify-center shrink-0 text-[#6F7F5F]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-[#6B4F3A]">Ensiklopedia</h4>
+              <p class="text-xs text-[#6F7F5F] mt-0.5">Kamus istilah Ulumul Qur'an & analogi awam.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bedah Ayat -->
+        <div onclick="openBedahAyatPage()" class="cursor-pointer rounded-none bg-white border border-[#6B4F3A]/25 hover:border-[#C98262] p-4 transition-all duration-200 hover:bg-[#C98262]/10">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-10 h-10 rounded-none bg-[#C98262]/20 border border-[#C98262]/30 flex items-center justify-center shrink-0 text-[#C98262]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-[#6B4F3A]">Bedah Ayat</h4>
+              <p class="text-xs text-[#6F7F5F] mt-0.5">Asbabun Nuzul & komparasi corak tafsir.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ruang Kontribusi dan Publikasi (Membuka Halaman Baru) -->
+        <div onclick="switchTab('kontribusi')" class="cursor-pointer rounded-none bg-white border border-[#6B4F3A]/25 hover:border-[#6F7F5F] p-4 transition-all duration-200 hover:bg-[#A8B89F]/15">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-10 h-10 rounded-none bg-[#A8B89F]/30 border border-[#6F7F5F]/30 flex items-center justify-center shrink-0 text-[#6F7F5F]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-[#6B4F3A]">Ruang Kontribusi dan Publikasi</h4>
+              <p class="text-xs text-[#6F7F5F] mt-0.5">Galeri kajian, filter kategori & kirim karya.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ruang Anak -->
+        <div onclick="switchTab('ruanganak')" class="cursor-pointer rounded-none bg-white border border-[#6B4F3A]/25 hover:border-[#C98262] p-4 transition-all duration-200 hover:bg-[#C98262]/10">
+          <div class="flex items-center space-x-3.5">
+            <div class="w-10 h-10 rounded-none bg-[#C98262]/20 border border-[#C98262]/30 flex items-center justify-center shrink-0 text-[#C98262]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-[#6B4F3A]">Ruang Anak</h4>
+              <p class="text-xs text-[#6F7F5F] mt-0.5">Kisah teladan Qur'ani & pengenalan huruf hijaiyah.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WIDGET SELF REMINDER HARIAN -->
+    <section id="dailyReminderWidget" class="rounded-none bg-[#6B4F3A] border border-[#6B4F3A] text-[#FFF8E7] p-5 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#FFF8E7]/15 pb-3">
+        <div class="flex items-center space-x-2">
+          <svg class="w-4 h-4 text-[#A8B89F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span id="reminderCategoryBadge" class="text-[11px] font-bold uppercase tracking-wider text-[#A8B89F]">
+            Self Reminder Harian
+          </span>
+        </div>
+
+        <button onclick="gantiReminderAcak()" class="flex items-center space-x-1.5 text-xs px-3 py-1.5 rounded-none bg-[#FFF8E7]/10 hover:bg-[#FFF8E7]/20 text-[#FFF8E7] border border-[#FFF8E7]/20 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Ganti Kutipan</span>
+        </button>
+      </div>
+
+      <blockquote id="reminderQuoteText" class="text-sm sm:text-base font-medium leading-relaxed text-[#FFF8E7] italic">
+        "Ilmu bukan sekadar apa yang dihafal di kepala, melainkan cahaya yang menenangkan hati dan memperbaiki akhlak."
+      </blockquote>
+
+      <div class="flex items-center justify-between pt-2 border-t border-[#FFF8E7]/15 text-[11px] text-[#FFF8E7]/75">
+        <span id="reminderSourceText">— Refleksi Harian RDA Studio</span>
+        <span id="reminderDateText"></span>
+      </div>
+    </section>
+        <!-- 4. GALERI POSTER ISLAMI & CERAMAH (STOK BERGANTI HARIAN DI BERANDA) -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#6F7F5F]">
+            Poster Islami & Kajian Pilihan
+          </h3>
+          <p class="text-[11px] text-[#6B4F3A]/75">Berganti otomatis dari stok kontribusi • Sentuh untuk membaca</p>
+        </div>
+        <button onclick="openKontribusiPage()" class="text-[11px] text-[#C98262] hover:text-[#6B4F3A] font-bold underline underline-offset-2 transition">
+          Lihat Semua →
+        </button>
+      </div>
+
+      <!-- Wadah Kartu Poster yang Akan Dirender Otomatis (Rotasi Harian) -->
+      <div id="posterGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- WADAH KONTEN DINAMIS -->
+    <section id="workspaceArea" class="rounded-none bg-white border border-[#6B4F3A]/25 p-5 transition-all duration-300">
+      <div id="tabContent">
+        <div class="text-center py-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#C98262]">Siap Eksplorasi</p>
+          <h4 class="text-base font-bold text-[#6B4F3A] mt-1">Pilih salah satu dari 4 fitur utama di atas</h4>
+          <p class="text-xs text-[#6F7F5F] mt-1 max-w-md mx-auto">
+            Sentuh modul yang tersedia untuk memulai kajian Ulumul Qur'an, bedah tafsir, publikasi karya, maupun materi edukasi anak.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- NATIVE APP BOTTOM TAB BAR (4 TAB) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#FFF8E7] border-t-2 border-[#6B4F3A]/25">
+    <div class="max-w-3xl mx-auto grid grid-cols-4">
+      <button onclick="switchTab('ensiklopedia')" class="flex flex-col items-center justify-center py-2.5 px-1 text-[#6B4F3A] hover:bg-[#A8B89F]/25 border-r border-[#6B4F3A]/10 transition active:bg-[#A8B89F]/40">
+        <svg class="w-5 h-5 text-[#6F7F5F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="text-[10px] font-bold mt-1 tracking-tight">Ensiklopedia</span>
+      </button>
+
+      <button onclick="openBedahAyatPage()" class="flex flex-col items-center justify-center py-2.5 px-1 text-[#6B4F3A] hover:bg-[#A8B89F]/25 border-r border-[#6B4F3A]/10 transition active:bg-[#A8B89F]/40">
+        <svg class="w-5 h-5 text-[#C98262]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span class="text-[10px] font-bold mt-1 tracking-tight">Bedah Ayat</span>
+      </button>
+
+      <button onclick="switchTab('kontribusi')" class="flex flex-col items-center justify-center py-2.5 px-1 text-[#6B4F3A] hover:bg-[#A8B89F]/25 border-r border-[#6B4F3A]/10 transition active:bg-[#A8B89F]/40">
+        <svg class="w-5 h-5 text-[#6F7F5F]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        </svg>
+        <span class="text-[10px] font-bold mt-1 tracking-tight">Kontribusi</span>
+      </button>
+
+      <button onclick="switchTab('ruanganak')" class="flex flex-col items-center justify-center py-2.5 px-1 text-[#6B4F3A] hover:bg-[#A8B89F]/25 transition active:bg-[#A8B89F]/40">
+        <svg class="w-5 h-5 text-[#C98262]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[10px] font-bold mt-1 tracking-tight">Ruang Anak</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MODAL ABOUT US ================= -->
+  <div id="modalAbout" class="fixed inset-0 z-50 hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="rounded-none bg-[#FFF8E7] border-2 border-[#6B4F3A] max-w-lg w-full p-6 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-[#6B4F3A]/20 pb-3">
+        <div>
+          <h3 class="font-bold text-lg text-[#6B4F3A]">About Us</h3>
+          <p class="text-xs text-[#C98262] font-semibold">Research and Digital of Qur'an</p>
+        </div>
+        <button onclick="closeModal('modalAbout')" class="text-[#6B4F3A] hover:bg-[#A8B89F]/30 p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="text-xs sm:text-sm text-[#6B4F3A] space-y-3 leading-relaxed max-h-[60vh] overflow-y-auto">
+        <p>
+          Research and Digital of Qur'an merupakan platform digital yang hadir sebagai ruang belajar, eksplorasi, dan berbagi pengetahuan seputar Al-Qur'an.
+        </p>
+        <p>
+          Platform ini menyediakan berbagai fitur, mulai dari Ensiklopedia Ulumul Qur'an, Bedah Ayat & Tafsir, Ruang Kontribusi dan Publikasi, hingga Ruang Anak.
+        </p>
+        <p>
+          Kami berupaya menghadirkan pembelajaran Al-Qur'an yang informatif, interaktif, dan mudah diakses oleh masyarakat umum maupun kalangan akademisi.
+        </p>
+      </div>
+      <div class="pt-2 text-right">
+        
